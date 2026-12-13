@@ -1,11 +1,11 @@
-from tkinter import *
+import tkinter as tk
 import datetime
 import time
 from threading import *
 from pygame import mixer
 
 # create object
-root = Tk()
+root = tk.Tk()
 root.geometry("500x250")
 
 
@@ -38,13 +38,13 @@ def stop_alarm():
     mixer.music.stop()
 
 
-Label(root, text="Alarm Clock", font=("Helvetica 20 bold"), fg="red").pack(pady=10)
-Label(root, text="Set Time", font=("Helvetica 15 bold")).pack()
+tk.Label(root, text="Alarm Clock", font=("Helvetica 20 bold"), fg="red").pack(pady=10)
+tk.Label(root, text="Set Time", font=("Helvetica 15 bold")).pack()
 
-frame = Frame(root)
+frame = tk.Frame(root)
 frame.pack()
 
-hour = StringVar(root)
+hour = tk.StringVar(root)
 hours = (
     "00",
     "01",
@@ -70,14 +70,13 @@ hours = (
     "21",
     "22",
     "23",
-    "24",
 )
 hour.set(hours[0])
 
-hrs = OptionMenu(frame, hour, *hours)
-hrs.pack(side=LEFT)
+hrs = tk.OptionMenu(frame, hour, *hours)
+hrs.pack(side=tk.LEFT)
 
-minute = StringVar(root)
+minute = tk.StringVar(root)
 minutes = (
     "00",
     "01",
@@ -143,10 +142,10 @@ minutes = (
 )
 minute.set(minutes[0])
 
-mins = OptionMenu(frame, minute, *minutes)
-mins.pack(side=LEFT)
+mins = tk.OptionMenu(frame, minute, *minutes)
+mins.pack(side=tk.LEFT)
 
-second = StringVar(root)
+second = tk.StringVar(root)
 seconds = (
     "00",
     "01",
@@ -212,12 +211,12 @@ seconds = (
 )
 second.set(seconds[0])
 
-secs = OptionMenu(frame, second, *seconds)
-secs.pack(side=LEFT)
+secs = tk.OptionMenu(frame, second, *seconds)
+secs.pack(side=tk.LEFT)
 
-Button(root, text="Set Alarm", font=("Helvetica 15"), command=Threading).pack(pady=20)
+tk.Button(root, text="Set Alarm", font=("Helvetica 15"), command=Threading).pack(pady=20)
 
-button = Button(root, text="Stop Alarm", bg="red", fg="white", command=stop_alarm).pack(
+button = tk.Button(root, text="Stop Alarm", bg="red", fg="white", command=stop_alarm).pack(
     pady=30
 )
 
